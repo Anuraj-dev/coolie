@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jugaad",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "routes": [{ "pattern": "jugaad.raja-dev.me", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
+  },
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "jugaad-files" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jugaad",
+      "database_id": "f4c3b579-3ae4-440e-b8dd-f1b90ac0235f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Expired drops are deleted by this job; downloads are refused at the exact expiry time regardless.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": {
+    "MAX_FILE_GB": "4",
+    "DAILY_QUOTA_GB": "20",
+    // Comma-separated Discord server IDs allowed to use /jugaad. Empty = any server the bot is in.
+    "ALLOWED_GUILD_IDS": ""
+  }
+  // Secrets (set with `npx wrangler secret put <NAME>`):
+  //   DISCORD_APPLICATION_ID, DISCORD_PUBLIC_KEY, DISCORD_BOT_TOKEN
+}

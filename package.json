@@ -1,0 +1,18 @@
+{
+  "name": "jugaad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Send big files to Discord without Nitro — a slash command, an upload page, and files that vanish after a few hours",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "check": "wrangler types && tsc",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.143.0"
+  }
+}
