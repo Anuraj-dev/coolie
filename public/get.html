@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Download · Jugaad</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#ffd23f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="tape-bar"></div>
+  <main>
+    <a class="brand" href="/"><b>jugaad</b><span>big files, no Nitro</span></a>
+
+    <section id="loading"><p class="lede">Opening the parcel…</p></section>
+
+    <section id="gone" class="hidden card taped">
+      <div class="big-emoji">📭</div>
+      <h1>Gayab.</h1>
+      <p class="lede" id="gone-text">This jugaad expired. Ask them to send it again.</p>
+    </section>
+
+    <section id="ready" class="hidden">
+      <h1 id="title"></h1>
+      <p class="lede" id="countdown"></p>
+      <ul class="files" id="files"></ul>
+      <button class="primary" id="all">Download all</button>
+      <p class="notice">Downloads run in your browser's download manager — you can close this tab once they start.</p>
+    </section>
+  </main>
+  <script src="/get.js" type="module"></script>
+</body>
+</html>

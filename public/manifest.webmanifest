@@ -1,0 +1,10 @@
+{
+  "name": "Jugaad",
+  "short_name": "Jugaad",
+  "description": "Send big files to your Discord friends without Nitro.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#ffd23f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
