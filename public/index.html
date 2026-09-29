@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Jugaad</title>
-  <meta name="description" content="Send big files to your Discord friends without Nitro." />
-  <link rel="icon" href="/icon.svg" />
+  <title>Coolie · big files, no Nitro</title>
+  <meta name="description" content="Send big files to your Discord friends without Nitro. Coolie carries them to their DMs." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#ffd23f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,20 +15,27 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="tape-bar"></div>
+  <div class="rail-bar"></div>
   <main>
-    <a class="brand" href="/"><b>jugaad</b><span>big files, no Nitro</span></a>
-    <h1>Discord ka 10 MB limit?<br />Jugaad hai.</h1>
-    <p class="lede">Send big files to your server in a couple of taps. They vanish after 5 hours.</p>
+    <a class="brand" href="/"><span class="board"><small lang="hi">कुली</small><b>COOLIE</b></span><span>big files,<br />no Nitro</span></a>
+    <h1>Discord ka 10&nbsp;MB limit? Coolie utha lega.</h1>
+    <p class="lede">Big files to your friends' DMs in a couple of taps. They watch it arrive live, then it vanishes.</p>
 
-    <div class="card taped">
+    <div class="scene" aria-hidden="true">
+      <img class="scene-bg" src="/art/platform.webp" alt="" width="1600" height="1067" decoding="async" />
+      <div class="lane train-lane"><img class="train" src="/art/train.webp" alt="" width="1200" height="360" decoding="async" /></div>
+      <div class="slab"></div>
+      <div class="lane walk-lane"><div class="walker"><img src="/art/coolie-walk.webp" alt="" width="356" height="720" /></div></div>
+    </div>
+
+    <div class="card">
       <ol class="steps">
-        <li>Type <code>/jugaad</code> in any channel. Add <code>to:@friend</code> to ping someone.</li>
-        <li>Tap <b>Pick files</b> in the private reply, choose your files.</li>
-        <li>Hit <b>Post to Discord</b>. Friends get a download button right there.</li>
+        <li><div><strong>Type <code>/coolie</code> in any channel.</strong><p>Pick people or roles in the private reply. Pick nobody and Coolie posts in the channel.</p></div></li>
+        <li><div><strong>Tap <b>Pick files</b>.</strong><p>The moment the first file starts, Coolie is in their DMs with live upload progress.</p></div></li>
+        <li><div><strong>Tap <b>Done</b> to unlock downloads.</strong><p>Every message flips to a Download button. Files vanish 1, 5 or 24 hours later.</p></div></li>
       </ol>
     </div>
-    <footer>Files live on Cloudflare for 1, 5 or 24 hours, then they're deleted.</footer>
+    <footer>Files live on Cloudflare for 1, 5 or 24 hours, then Coolie takes them away for good.</footer>
   </main>
 </body>
 </html>

@@ -1,10 +1,13 @@
 {
-  "name": "Jugaad",
-  "short_name": "Jugaad",
+  "name": "Coolie",
+  "short_name": "Coolie",
   "description": "Send big files to your Discord friends without Nitro.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3efe6",
   "theme_color": "#ffd23f",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
