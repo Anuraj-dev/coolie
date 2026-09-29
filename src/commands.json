@@ -1,0 +1,23 @@
+[
+  {
+    "name": "jugaad",
+    "type": 1,
+    "description": "Send big files to this channel — no Nitro needed",
+    "integration_types": [0],
+    "contexts": [0],
+    "options": [
+      { "type": 6, "name": "to", "description": "Ping someone specific", "required": false },
+      {
+        "type": 4,
+        "name": "expires",
+        "description": "How long the files stay (default 5 hours)",
+        "required": false,
+        "choices": [
+          { "name": "1 hour", "value": 1 },
+          { "name": "5 hours", "value": 5 },
+          { "name": "24 hours", "value": 24 }
+        ]
+      }
+    ]
+  }
+]
