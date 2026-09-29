@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Send · Jugaad</title>
+  <title>Send · Coolie</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#ffd23f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,42 +15,64 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="tape-bar"></div>
+  <div class="rail-bar"></div>
   <main>
-    <a class="brand" href="/"><b>jugaad</b><span>big files, no Nitro</span></a>
+    <a class="brand" href="/"><span class="board"><small lang="hi">कुली</small><b>COOLIE</b></span><span>big files,<br />no Nitro</span></a>
 
     <section id="loading"><p class="lede">Checking your link…</p></section>
 
-    <section id="dead" class="hidden card taped">
-      <div class="big-emoji" id="dead-emoji">🔗</div>
-      <h1 id="dead-title">This link doesn't work</h1>
-      <p class="lede" id="dead-text">Run <code>/jugaad</code> in Discord again to get a fresh one.</p>
+    <section id="dead" class="hidden">
+      <div class="scene quiet" aria-hidden="true">
+        <img class="scene-bg" src="/art/platform.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async" />
+        <div class="slab"></div>
+        <div class="rester"><img src="/art/coolie-rest.webp" alt="" width="597" height="720" loading="lazy" /></div>
+      </div>
+      <div class="gone-copy">
+        <h1 id="dead-title">This link doesn't work</h1>
+        <p class="lede" id="dead-text">Run <code>/coolie</code> in Discord again to get a fresh one.</p>
+      </div>
     </section>
 
     <section id="picker" class="hidden">
       <h1 id="hello">Kya bhejna hai?</h1>
-      <p class="lede" id="picker-sub">Files start uploading as soon as you pick them.</p>
+      <p class="lede" id="picker-sub">Coolie starts carrying the moment you pick files.</p>
+
+      <div class="card manifest" id="manifest"></div>
 
       <label class="drop" id="drop">
         <input type="file" id="input" multiple />
-        <strong>Tap to pick files</strong>
+        <img src="/art/trunk.webp" alt="" width="256" height="197" />
+        <strong id="drop-title">Tap to pick files</strong>
         <small>or drop them here · <span id="limits"></span></small>
       </label>
 
+      <div class="card track hidden" id="track">
+        <div class="rail">
+          <div class="path"><div class="runner" id="runner"><img src="/art/coolie-walk.webp" alt="" width="356" height="720" /></div></div>
+          <div class="pile" id="pile" aria-hidden="true"></div>
+        </div>
+        <div class="summary" id="summary"><span id="sum-left"></span><span id="sum-right"></span></div>
+      </div>
+
       <ul class="files" id="files"></ul>
 
-      <button class="primary" id="post" disabled>Post to Discord</button>
-      <div class="summary hidden" id="summary"><span id="sum-left"></span><span id="sum-right"></span></div>
+      <button class="primary" id="post" disabled>Done — unlock downloads</button>
       <p class="notice" id="notice">Keep this tab open until the upload finishes. After that, close it and go.</p>
     </section>
 
-    <section id="posted" class="hidden card taped">
-      <div class="big-emoji">✅</div>
-      <h1 id="posted-title">Jugaad ho gaya</h1>
-      <p class="lede" id="posted-text">It's in the channel. You can close this tab.</p>
-      <div class="linkbox">
-        <input id="share" readonly />
-        <button class="ghost" id="copy">Copy</button>
+    <section id="posted" class="hidden">
+      <div class="arrival">
+        <div class="waver"><img src="/art/coolie-wave.webp" alt="" width="377" height="720" loading="lazy" /></div>
+        <h1 id="posted-title">Saaman pahunch gaya!</h1>
+        <p class="lede" id="posted-text">Downloads are open.</p>
+      </div>
+      <div class="card done-card">
+        <span class="eyebrow">Delivery report · only you see this</span>
+        <ul class="report" id="report"></ul>
+        <div class="linkbox">
+          <input id="share" readonly aria-label="Download link" />
+          <button class="ghost" id="copy">Copy</button>
+        </div>
       </div>
     </section>
   </main>

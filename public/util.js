@@ -30,3 +30,21 @@ export function h(tag, props = {}, ...children) {
   el.append(...children.filter((c) => c != null));
   return el;
 }
+
+/**
+ * Luggage for the progress track: one trunk per file, stacked three high, the first `arrived` solid.
+ * Past `max` files the last slot becomes a "+N" count. `newest` gets a landing bounce.
+ */
+export function trunks(count, arrived, newest = -1, max = 9) {
+  const shown = count > max ? max - 1 : count;
+  const cols = [];
+  for (let i = 0; i < shown; i++) {
+    if (i % 3 === 0) cols.push(h("div", { className: "col" }));
+    const trunk = h("img", { src: "/art/trunk.webp", alt: "", width: 256, height: 197 });
+    trunk.className = i >= arrived ? "waiting" : i === newest ? "arrived" : "";
+    trunk.style.rotate = `${((i * 37) % 7) - 3}deg`;
+    cols.at(-1).append(trunk);
+  }
+  if (count > shown) cols.push(h("span", { className: "more" }, `+${count - shown}`));
+  return cols;
+}

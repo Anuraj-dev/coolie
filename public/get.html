@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Download · Jugaad</title>
+  <title>Download · Coolie</title>
   <meta name="robots" content="noindex" />
-  <link rel="icon" href="/icon.svg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#ffd23f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,24 +15,49 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <div class="tape-bar"></div>
+  <div class="rail-bar"></div>
   <main>
-    <a class="brand" href="/"><b>jugaad</b><span>big files, no Nitro</span></a>
+    <a class="brand" href="/"><span class="board"><small lang="hi">कुली</small><b>COOLIE</b></span><span>big files,<br />no Nitro</span></a>
 
-    <section id="loading"><p class="lede">Opening the parcel…</p></section>
+    <section id="loading"><p class="lede">Coolie is fetching your saaman…</p></section>
 
-    <section id="gone" class="hidden card taped">
-      <div class="big-emoji">📭</div>
-      <h1>Gayab.</h1>
-      <p class="lede" id="gone-text">This jugaad expired. Ask them to send it again.</p>
+    <section id="gone" class="hidden">
+      <div class="scene quiet" aria-hidden="true">
+        <img class="scene-bg" src="/art/platform.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async" />
+        <div class="lane train-lane" id="gone-train"><img class="train" src="/art/train.webp" alt="" width="1200" height="360" loading="lazy" decoding="async" /></div>
+        <div class="slab"></div>
+        <div class="rester"><img src="/art/coolie-rest.webp" alt="" width="597" height="720" loading="lazy" /></div>
+      </div>
+      <div class="gone-copy">
+        <h1 id="gone-title">Gayab.</h1>
+        <p class="lede" id="gone-text">These files expired. Ask them to send it again.</p>
+      </div>
+    </section>
+
+    <section id="uploading" class="hidden">
+      <h1 id="up-title">On the way</h1>
+      <p class="lede" id="up-sub"></p>
+      <div class="card track">
+        <div class="rail">
+          <div class="path"><div class="runner moving" id="runner"><img src="/art/coolie-walk.webp" alt="" width="356" height="720" loading="lazy" /></div></div>
+          <div class="pile" id="pile" aria-hidden="true"></div>
+        </div>
+        <div class="summary" role="status"><span id="up-left"></span><span id="up-right"></span></div>
+      </div>
+      <p class="notice">Keep this open. Downloads appear here by themselves the moment they finish.</p>
     </section>
 
     <section id="ready" class="hidden">
-      <h1 id="title"></h1>
-      <p class="lede" id="countdown"></p>
+      <div class="ready-head">
+        <div>
+          <h1 id="title"></h1>
+          <p class="lede" id="countdown"></p>
+        </div>
+        <img src="/art/coolie-wave.webp" alt="" width="377" height="720" loading="lazy" />
+      </div>
       <ul class="files" id="files"></ul>
       <button class="primary" id="all">Download all</button>
-      <p class="notice">Downloads run in your browser's download manager — you can close this tab once they start.</p>
+      <p class="notice">Downloads run in your browser's download manager. You can close this tab once they start.</p>
     </section>
   </main>
   <script src="/get.js" type="module"></script>
