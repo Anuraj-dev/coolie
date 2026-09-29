@@ -29,9 +29,11 @@ Live at **https://coolie.raja-dev.me**. It runs on one Cloudflare Worker with R2
 **4. Friends tap Download**, which opens a page listing every file. If they open it early, the page shows live upload progress and fills in when you finish. Downloads go straight to the browser's download manager and resume if the connection drops.
 
 <p align="center">
-  <img src="docs/images/upload.png" alt="Upload page on a phone: the coolie walks along the progress track" width="300">
-  &nbsp;&nbsp;
-  <img src="docs/images/download.png" alt="Download page on a phone listing the files" width="300">
+  <img src="docs/images/upload.png" alt="Upload page on a phone: who Coolie delivers to, and the coolie walking along the progress track" width="250">
+  &nbsp;
+  <img src="docs/images/delivered.png" alt="Sender's delivery report after finishing: who got the files in their DMs, and the link to share" width="250">
+  &nbsp;
+  <img src="docs/images/download.png" alt="Download page on a phone listing the files" width="250">
 </p>
 
 <sub>The phone screenshots come from a local demo drop. The art was generated with Codex's image generation.</sub>
