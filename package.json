@@ -1,8 +1,8 @@
 {
-  "name": "jugaad",
+  "name": "coolie",
   "version": "1.0.0",
   "private": true,
-  "description": "Send big files to Discord without Nitro — a slash command, an upload page, and files that vanish after a few hours",
+  "description": "Carry big files to Discord friends without Nitro — a slash command, DM delivery with live progress, and files that vanish after a few hours",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --test-scheduled",

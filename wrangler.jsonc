@@ -1,9 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jugaad",
+  "name": "coolie",
   "main": "src/index.ts",
   "compatibility_date": "2026-09-01",
-  "routes": [{ "pattern": "jugaad.raja-dev.me", "custom_domain": true }],
+  "routes": [{ "pattern": "coolie.raja-dev.me", "custom_domain": true }],
   "workers_dev": false,
   "assets": {
     "directory": "./public",
@@ -22,9 +22,11 @@
   // Expired drops are deleted by this job; downloads are refused at the exact expiry time regardless.
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": {
+    // Where the cron's message edits point download links and embed art.
+    "PUBLIC_ORIGIN": "https://coolie.raja-dev.me",
     "MAX_FILE_GB": "4",
     "DAILY_QUOTA_GB": "20",
-    // Comma-separated Discord server IDs allowed to use /jugaad. Empty = any server the bot is in.
+    // Comma-separated Discord server IDs allowed to use /coolie. Empty = any server the bot is in.
     "ALLOWED_GUILD_IDS": ""
   }
   // Secrets (set with `npx wrangler secret put <NAME>`):
