@@ -1,12 +1,11 @@
 [
   {
-    "name": "jugaad",
+    "name": "coolie",
     "type": 1,
-    "description": "Send big files to this channel — no Nitro needed",
+    "description": "Carry big files to friends' DMs or this channel — no Nitro needed",
     "integration_types": [0],
     "contexts": [0],
     "options": [
-      { "type": 6, "name": "to", "description": "Ping someone specific", "required": false },
       {
         "type": 4,
         "name": "expires",
