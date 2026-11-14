@@ -185,3 +185,7 @@ public/              Landing, upload (send.*) and download (get.*) pages
 public/art/          Illustrations for the site and the Discord embed thumbnails
 scripts/smoke.mjs    End-to-end test against wrangler dev
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
