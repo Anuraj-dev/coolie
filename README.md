@@ -1,49 +1,65 @@
-# Coolie
-
-**Discord ka 10 MB limit? Coolie utha lega.**
-
-Discord caps free uploads at 10 MB. Coolie is a Discord bot and a small website that carry bigger files without Nitro. Type `/coolie`, pick who gets it, pick files on a web page, and Coolie delivers a message to their DMs that shows the upload progress live. Files vanish 1, 5 (default) or 24 hours after you finish.
-
-Live at **https://coolie.raja-dev.me**. It runs on one Cloudflare Worker with R2 for files and D1 for state, and needs no server of its own.
-
 <p align="center">
-  <img src="docs/images/landing.png" alt="Coolie landing page: a railway porter carrying files as luggage" width="720">
+  <img src="public/icon-192.png" alt="Coolie logo" width="88" height="88" />
 </p>
 
-## How it works for people
-
-**1. In Discord**, type `/coolie` (add `expires:` for 1, 5 or 24 hours). Only you see the reply. It has a people-or-roles picker, a **Post here instead** / **Send to DMs instead** switch, and a **Pick files** button.
-
-- **DMs (default):** pick people and/or roles (up to 25 picks, 20 people after roles are expanded). `@everyone` is refused. Bots are skipped. Pick nobody and Coolie posts in the channel instead.
-- **Post here:** Coolie makes one post in the channel that tags the people and roles you picked. Roles are pinged as roles, so they aren't expanded or capped. A role that isn't mentionable, and `@everyone`, are tagged only when both you and the bot have **Mention @everyone, @here, and All Roles**.
-- Switching keeps your picks. You can change both until the first upload starts.
-
-**2. On the upload page**, files start uploading the moment you pick them. The first upload sets Coolie off:
-
-- Everyone you picked gets a DM with an embed showing the files, a progress bar and the percentage, updated every few seconds.
-- Anyone whose DMs are closed is pinged in the channel instead.
-- Your private reply in Discord (and the upload page) tells you who got a DM, who got pinged in the channel, and who couldn't be reached. The picker disappears from the reply at this point.
-
-**3. Tap finish** when the files are up. Every message flips to a green **Download** button with the file list and a "gone in" countdown. The message counts downloads and turns into "Gayab" when the files expire. Your private reply collapses to a summary with the same Download button.
-
-**4. Friends tap Download**, which opens a page listing every file. If they open it early, the page shows live upload progress and fills in when you finish. Downloads go straight to the browser's download manager and resume if the connection drops.
+<h1 align="center">Coolie</h1>
 
 <p align="center">
-  <img src="docs/images/upload.png" alt="Upload page on a phone: who Coolie delivers to, and the coolie walking along the progress track" width="250">
-  &nbsp;
-  <img src="docs/images/delivered.png" alt="Sender's delivery report after finishing: who got the files in their DMs, and the link to share" width="250">
-  &nbsp;
-  <img src="docs/images/download.png" alt="Download page on a phone listing the files" width="250">
+  Discord caps uploads at 10 MB. Coolie carries bigger files to your friends' DMs, without Nitro.<br />
+  Type `/coolie`, pick the files on a web page, and they watch the upload arrive live.
 </p>
 
-<sub>The phone screenshots come from a local demo drop. The art was generated with Codex's image generation.</sub>
+<p align="center">
+  <a href="https://coolie.raja-dev.me">Live site</a>
+  ·
+  <a href="#getting-started">Getting started</a>
+  ·
+  <a href="#discord-app">Discord app</a>
+  ·
+  <a href="#privacy">Privacy</a>
+</p>
 
-## Why it's fast
+<p align="center">
+  <img src="docs/images/landing.png" alt="Coolie landing page: a red-turbaned porter walks along a railway platform with a stack of suitcases on his head, beside a blue train" width="720" />
+</p>
 
-- **Uploads stream through the Worker into R2**, split into 16 MiB parts with 4 in flight at once. A failed part retries on its own without restarting the file.
-- **The sender can leave** once uploading finishes, because the files are stored in R2.
-- **Downloads stream from R2** through Cloudflare's network and support HTTP Range, so a browser or download manager can pause and resume.
-- **The screen stays awake** while uploading (Wake Lock), and the page warns before you close it mid-upload.
+Discord ka 10 MB limit? Coolie utha lega.
+
+Coolie is a Discord bot and a small website for sending files larger than Discord allows. You choose who gets the files, pick them on the upload page, and each person gets a DM that shows the upload progress live. When the upload is done, the same message turns into a Download button. The files vanish 1, 5 or 24 hours later, and the message turns into "Gayab".
+
+The whole app runs as one Cloudflare Worker, with R2 for file storage and D1 for state. There is no server to run. You need a Cloudflare account with R2 enabled, a domain on Cloudflare, and a Discord application.
+
+## What you get
+
+- **Delivery to DMs, with a channel fallback.** Each picked person gets a DM. Anyone with DMs closed is pinged in the channel instead. A Discord outage marks that person as failed and never posts publicly.
+- **Live progress in every message.** Coolie edits each delivered message with a progress bar, at most once every 5 seconds.
+- **Parts that retry on their own.** Each file uploads in 16 MiB parts, four at a time. A part that fails with a network error, a 5xx, a 408 or a 429 retries up to five times with backoff, and the rest of the file keeps going.
+- **Files stored in R2, not on your machine.** Uploads stream through the Worker into an R2 multipart upload. After you tap *Done*, downloads come straight from R2, so friends don't need you online.
+- **Downloads that resume.** Downloads stream from R2 with HTTP Range support, so a browser or download manager can pause and resume them.
+- **Expiry enforced to the second.** Files last 1, 5 or 24 hours after you tap *Done*. Downloads stop at the exact expiry time, and a cron job deletes the objects every 15 minutes.
+- **Quotas set in one file.** The per-file size and the per-sender daily quota live in `wrangler.jsonc`. A drop holds up to 50 files.
+- **Wake lock and a close warning.** The screen stays awake during an upload, and the tab asks before you close it mid-upload.
+
+## Using Coolie
+
+1. In Discord, type `/coolie`. Add `expires:` to choose 1, 5 or 24 hours. The default is 5 hours. Only you see the reply. It has a people-or-roles picker, a mode switch and a *Pick files* button.
+2. Choose where the files go. In DM mode, each person you pick gets a DM. Picked roles expand to their members, and Coolie carries to 20 people at most. Coolie skips bots and refuses `@everyone`. Pick nobody and Coolie posts in the channel. *Post here instead* switches to one channel message that tags the people and roles you picked. A role that isn't mentionable, and `@everyone`, get tagged only when you and the bot both have *Mention @everyone, @here, and All Roles*. You can change your picks and the mode until the first upload starts.
+3. Tap *Pick files* and add files. The first file starts delivery, and every message shows the upload progress from then on.
+4. Tap *Done* when the files are up. Every message gets a Download button, a file list and a countdown. Your private reply becomes a summary with the same button.
+
+Friends tap Download to open a page that lists every file. If they open it before you finish, the page shows the live upload progress and fills in when you do.
+
+<p align="center">
+  <img src="docs/images/upload.png" alt="Upload page on a phone: the people Coolie delivers to by DM, a progress bar at 28 percent, and the Done button" width="250" />
+  &nbsp;
+  <img src="docs/images/delivered.png" alt="Sender's delivery report on a phone after finishing: three people marked as in their DMs, and the share link" width="250" />
+  &nbsp;
+  <img src="docs/images/download.png" alt="Download page on a phone listing three files, each with a Download button, and a Download all button" width="250" />
+</p>
+
+<p align="center">
+  <img src="docs/images/discord-message.png" alt="Discord message from the Coolie bot: one file of 247 MB, gone in 49 minutes, one download counted, and a Download button" width="480" />
+</p>
 
 ## How it works
 
@@ -66,7 +82,7 @@ sequenceDiagram
     S->>W: upload 16 MiB parts
     W->>R: multipart upload
     W->>D: edit every message: live progress
-    S->>W: finish
+    S->>W: done
     W->>D: edit every message: Download button
     F->>W: /d/:id → /f/:id/:file
     W->>R: stream (Range)
@@ -75,39 +91,20 @@ sequenceDiagram
 
 | Route | Job |
 |---|---|
-| `POST /interactions` | Verifies Discord's Ed25519 signature, answers `/coolie` with a private picker and upload link, handles the picker, and registers the command on Discord's PING |
-| `/s/:id#token` | Upload page. The token sits in the URL fragment, so it never reaches server logs, and only its SHA-256 is stored |
-| `/api/drops/:id/…` | Create file (the first one triggers delivery), upload part (throttled live-progress edits), complete, remove, finish |
-| `/d/:id` | Download page for friends; shows live progress until the sender finishes |
+| `POST /interactions` | Verifies Discord's Ed25519 signature, answers `/coolie` with a private picker and upload link, handles the picker, and registers the command when Discord sends its PING |
+| `/s/:id#token` | Upload page. The token sits in the URL fragment, so it never reaches server logs. Only its SHA-256 is stored |
+| `/api/drops/:id/…` | Create file, upload part, complete, remove, finish. The first file created starts delivery. Part uploads trigger throttled live-progress edits |
+| `/d/:id` | Download page for friends. Shows live progress until the sender finishes |
 | `/f/:id/:file/:name` | Streams the file from R2 with Range support |
-| Cron `*/15 * * * *` | Deletes expired files, marks drops expired, edits every Discord message; cancels uploads abandoned for 2 hours |
+| Cron `*/15 * * * *` | Deletes expired files, marks drops expired and edits their messages. Makes at most 40 edits per run. Cancels drops still open 2 hours after `/coolie` |
 
-Downloads stop at the exact expiry time; the cron only reclaims storage. An R2 lifecycle rule (1 day) is the backstop.
+Downloads stop at the exact expiry time, so the cron only reclaims storage. An R2 lifecycle rule that deletes objects after one day is the backstop.
 
-## Limits
+## Getting started
 
-Set in `wrangler.jsonc` → `vars`:
+You deploy Coolie to your own Cloudflare account. Start with the Worker, then create the Discord app.
 
-| Var | Default | Meaning |
-|---|---|---|
-| `PUBLIC_ORIGIN` | `https://coolie.raja-dev.me` | Links and embed art in messages the cron edits |
-| `MAX_FILE_GB` | `4` | Per file |
-| `DAILY_QUOTA_GB` | `20` | Per sender, rolling 24 hours |
-| `ALLOWED_GUILD_IDS` | empty | Comma-separated server IDs; empty allows any server the bot is in |
-
-Up to 50 files per drop and 20 DM recipients. Each DM costs Discord API calls inside one Worker invocation, and live progress edits every delivered message at most once every 5 seconds.
-
-## Privacy
-
-- Anyone with the download link can download until it expires. Drop IDs are random and unguessable, but the link itself is the key.
-- Files are not end-to-end encrypted in this version: they sit in R2 as uploaded. That keeps downloads native (resume, phone download managers) but means the R2 bucket owner could read them.
-- Only the sender can add or remove files or change the picker. The upload token stays in the private reply and is never posted.
-- DM delivery keeps the link out of the channel unless someone's DMs are closed; then that person is pinged in the channel with the same message.
-- The bot keeps the latest interaction token for up to 14 minutes, only to edit your private reply with the delivery report, then deletes it.
-
-## Setup
-
-You need a Cloudflare account with R2 enabled, a domain on Cloudflare, and a Discord application.
+### Deploy the Worker
 
 ```sh
 npm install
@@ -122,16 +119,41 @@ npx wrangler secret put DISCORD_BOT_TOKEN
 npm run deploy
 ```
 
-Change the `routes` pattern and `PUBLIC_ORIGIN` in `wrangler.jsonc` to your own domain. Cron triggers also need a workers.dev subdomain on the account; opening **Workers & Pages** in the dashboard once creates it.
+Change the `routes` pattern and `PUBLIC_ORIGIN` in `wrangler.jsonc` to your own domain. The cron trigger also needs a workers.dev subdomain on the account. Open *Workers & Pages* in the dashboard once to create it.
 
-Discord Developer Portal:
+### Discord app
 
-1. **General Information → Interactions Endpoint URL:** `https://<your-domain>/interactions`. Saving it makes Discord send a signed PING; the Worker answers and registers `/coolie` itself from `src/commands.json` (bulk overwrite, so old commands disappear). Re-save the URL after editing the command definition.
-2. **Installation:** Guild Install only, Install Link = None. **Bot:** Public Bot off, **Server Members Intent** on (needed to expand roles in the picker; picking people works without it).
-   Saving those pages has wiped the Interactions Endpoint URL before (symptom: "The application did not respond" and no request in `wrangler tail`). Recheck it after any portal edit.
-3. Invite: `https://discord.com/oauth2/authorize?client_id=<APP_ID>&scope=bot+applications.commands&permissions=3072&integration_type=0`
+Set these up in the Discord Developer Portal.
 
-The bot needs **View Channel** and **Send Messages** in the channels where people use `/coolie` (for the channel post and the closed-DM fallback). DMs need no permission, but each person must share a server with the bot and allow DMs from server members. The bot always shows as offline: it answers over HTTP instead of keeping a gateway connection.
+1. *General Information → Interactions Endpoint URL:* `https://<your-domain>/interactions`. Saving it makes Discord send a signed PING. The Worker answers it and registers `/coolie` from `src/commands.json`. That is a bulk overwrite, so old commands disappear. Save the URL again after you change the command definition.
+2. *Installation:* Guild Install only, with Install Link set to None. *Bot:* Public Bot off, and *Server Members Intent* on. The intent lets the picker expand roles into DMs. Picking individual people works without it.
+   Saving these pages has wiped the Interactions Endpoint URL before. The symptom is "The application did not respond" with no request in `wrangler tail`. Check the URL again after any portal edit.
+3. Invite the bot with `https://discord.com/oauth2/authorize?client_id=<APP_ID>&scope=bot+applications.commands&permissions=3072&integration_type=0`. Permission 3072 is View Channel and Send Messages.
+
+The bot needs View Channel and Send Messages in the channels where people use `/coolie`, for the channel post and the closed-DM fallback. DMs need no permission. Each person must share a server with the bot and allow DMs from server members. The bot shows as offline because it answers over HTTP and keeps no gateway connection.
+
+## Configuration
+
+These variables live under `vars` in `wrangler.jsonc`:
+
+| Var | Default | Meaning |
+|---|---|---|
+| `PUBLIC_ORIGIN` | `https://coolie.raja-dev.me` | Base URL for links and embed art in Discord messages |
+| `MAX_FILE_GB` | `4` | Largest single file |
+| `DAILY_QUOTA_GB` | `20` | Bytes a sender can upload per rolling 24 hours |
+| `ALLOWED_GUILD_IDS` | empty | Comma-separated server IDs. Empty allows any server the bot is in |
+
+The secrets `DISCORD_APPLICATION_ID`, `DISCORD_PUBLIC_KEY` and `DISCORD_BOT_TOKEN` are set with `npx wrangler secret put`.
+
+Fixed in `src/index.ts`: 50 files per drop, 20 DM recipients, a 2 hour upload window and 16 MiB parts.
+
+## Privacy
+
+- Anyone with a download link can download until the files expire. Drop IDs are random, but the link itself is the key.
+- Files are not end-to-end encrypted. They sit in R2 as uploaded. That keeps downloads native, with resume and phone download managers, but the owner of the R2 bucket can read them.
+- Only the sender can add or remove files or change the picker. The upload token lives in the private reply and in the upload link. The Worker stores only its SHA-256.
+- The channel sees the drop only when someone's DMs are closed or the sender picks *Post here instead*.
+- The bot stores your latest interaction token in D1 and uses it to edit your private reply for 14 minutes. After that it stops using the token.
 
 ## Development
 
@@ -160,6 +182,6 @@ src/db.ts            D1 queries
 src/commands.json    /coolie definition
 migrations/          D1 schema
 public/              Landing, upload (send.*) and download (get.*) pages
-public/art/          Generated illustrations (site) and embed thumbnails (Discord)
+public/art/          Illustrations for the site and the Discord embed thumbnails
 scripts/smoke.mjs    End-to-end test against wrangler dev
 ```
